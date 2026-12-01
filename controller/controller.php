@@ -4,9 +4,9 @@
     class Controller {
         public function exibir(string $nome){
             $modelo = new Pagina();
-            $pagina = $modelo->exibir($nome);
+            $paginatual = $modelo->Buscar($nome);
 
-            if ($pagina === null) {
+            if ($paginatual === null) {
                 http_response_code(404);
                 $pagina = 
                 [
@@ -15,6 +15,7 @@
                     'sobre' => 'não achamos uma pagina com esse nome'
                 ];
             }
+            require __DIR__ . '/../views/layout.php';
         }
     }
 ?>

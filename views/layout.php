@@ -1,24 +1,11 @@
-<?php 
-    $url = 'https://api.github.com/users/Sekiro-html/repos';
-    $curl = curl_init($url);
-    curl_setopt_array($curl, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_USERAGENT => 'Meu-Portfolio'
-    ]);
-    
-    $resposta = curl_exec($curl);
-    
-    if($resposta != false){
-        $repositorios = json_decode($resposta, true);
-    }
-?>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#0f1020">
+    <title>Portfólio | Gabriel Konrad</title>
+    <link rel="stylesheet" href="./assets/CSS/style.css">
 </head>
 <body>
     <?php require __DIR__ . '/includes/header.php'; ?>
@@ -32,18 +19,50 @@
                 <?php 
                     switch($pagina['nome']){
                         case 'Projetos': 
-                            foreach($repositorios as $repositorio){ ?>
-                                <div class="Repositorios">
-                                    <h3><?= $repositorio['name'] ?></h3>
-                                    <span>Linguagen mais usada, <?= $repositorio['language'] ?></span>
-                                    <a href='<?=$repositorio['html_url'] ?>'>veja mais</a>
+                            foreach($pagina['repositorios'] as $repositorio): ?>
+                                <div>
+                                    <h3><?= $repositorio['nomerepo'] ?></h3>
+                                    <p>
+                                        <?php if(!empty($repositorio['README']) && $repositorio['README'] != null){
+                                            echo $repositorio['README'];
+                                        }else{
+                                            echo 'Repositorio sem README ou README vazio';
+                                        }?>
+                        <?php foreach($repositorio['linguagens'] as $linguagem => $porcentagem):
+                        $cor = $coresLinguagens[strtolower($linguagem)] ?? '#999999';?>
+
+                        <div class="item-legenda">
+                            <span
+                                class="cor-legenda"
+                                style="background-color: <?= $cor ?>;">
+                            </span>
+
+                            <span>
+                                <?= $linguagem ?>
+                                <?= number_format($porcentagem, 1, ',', '.') ?>%
+                            </span>
+                        </div>
+
+                    <?php endforeach; ?>
+                                    </p>
+                                    <a href="<?= $repositorio['link']; ?>">Veja mais</a>
                                 </div>
-                        <?php }
+                            <?php endforeach; 
                         break;
+
+                        case 'Linguagens':
+                            foreach($pagina['linguagens'] as $linguagem):?>
+                                <div>
+                                    <h3><?= $linguagem['nome'] ?></h3>
+                                    <img src="<?= $linguagem['img'] ?>" alt="">
+                                </div>
+                <?php       endforeach;
+                         break;
                     }
                 ?>
             </section>
         <?php endforeach?>
     </main>
+    <?php require __DIR__ . '/includes/footer.php' ?>
 </body>
 </html>

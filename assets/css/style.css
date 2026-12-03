@@ -1,0 +1,330 @@
+:root {
+    --fundo: #0f1020;
+    --superficie: #191a2e;
+    --superficie-hover: #22243d;
+    --roxo: #9b7bff;
+    --roxo-claro: #c3b3ff;
+    --texto: #f4f1ff;
+    --texto-suave: #b9b5cc;
+    --borda: rgba(195, 179, 255, 0.18);
+    --largura-maxima: 1100px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px max(5%, calc((100% - var(--largura-maxima)) / 2));
+    background: rgba(15, 16, 32, 0.92);
+    border-bottom: 1px solid var(--borda);
+    backdrop-filter: blur(12px);
+}
+
+header > a p {
+    margin: 0;
+    color: var(--roxo-claro);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 8px 12px;
+    color: var(--texto-suave);
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--texto);
+    background: var(--superficie-hover);
+}
+
+main {
+    width: min(90%, var(--largura-maxima));
+    margin: 0 auto;
+}
+
+main section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--borda);
+    scroll-margin-top: 85px;
+}
+
+main section h1 {
+    margin: 0 0 8px;
+    color: var(--roxo-claro);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+main section h2 {
+    margin: 0 0 16px;
+    font-size: clamp(1.25rem, 3vw, 1.8rem);
+}
+
+main section > p {
+    max-width: 720px;
+    margin: 0 0 30px;
+    color: var(--texto-suave);
+    font-size: 1.05rem;
+}
+
+
+#Inicio {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#Projetos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#Projetos > h1,
+#Projetos > h2,
+#Projetos > p {
+    grid-column: 1 / -1;
+}
+
+#Projetos > div {
+    min-width: 0;
+    padding: 24px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+#Projetos > div:hover {
+    transform: translateY(-5px);
+    background: var(--superficie-hover);
+    border-color: var(--roxo);
+}
+
+#Projetos > div h3 {
+    margin: 0 0 12px;
+    color: var(--roxo-claro);
+    overflow-wrap: anywhere;
+}
+
+#Projetos > div p {
+    color: var(--texto-suave);
+}
+
+#Projetos > div a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 15px;
+    color: #171329;
+    background: var(--roxo-claro);
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#Projetos > div a:hover {
+    background: var(--roxo);
+    transform: translateY(-2px);
+}
+
+/* Gráfico de linguagens dos repositórios */
+
+.repositorio {
+    padding: 20px;
+    background-color: #191a2e;
+    border-radius: 12px;
+    border: 1px solid #39344f;
+}
+
+.grafico-linguagens {
+    margin-top: 20px;
+}
+
+.grafico-linguagens h4 {
+    margin-bottom: 12px;
+    color: #c3b3ff;
+}
+
+/* Barra que contém os segmentos */
+
+.barra-linguagens {
+    display: flex;
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #383838;
+}
+
+/* Cada linguagem dentro da barra */
+
+.segmento-linguagem {
+    display: block;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+/* Legenda abaixo da barra */
+
+.legenda-linguagens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.item-legenda {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #b9b5cc;
+    font-size: 13px;
+}
+
+/* Bolinha colorida da legenda */
+
+.cor-legenda {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+#Linguagens {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#Linguagens > h1,
+#Linguagens > h2,
+#Linguagens > p {
+    grid-column: 1 / -1;
+}
+
+#Linguagens > div {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 22px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#Linguagens > div:hover {
+    transform: translateY(-5px);
+    border-color: var(--roxo);
+}
+
+#Linguagens > div h3 {
+    margin: 0;
+    color: var(--roxo-claro);
+}
+
+#Linguagens > div img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+}
+
+footer {
+    padding: 28px 5%;
+    background: #0a0b16;
+}
+
+#footer-div {
+    display: flex;
+    width: min(100%, var(--largura-maxima));
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 auto;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+
+@media (max-width: 700px) {
+    header {
+        position: static;
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 5%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 0.9rem;
+    }
+
+    main section {
+        padding: 70px 0;
+    }
+
+    #Projetos {
+        grid-template-columns: 1fr;
+    }
+
+    #Linguagens {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    #Linguagens {
+        grid-template-columns: 1fr;
+    }
+
+    #footer-div {
+        flex-direction: column;
+    }
+}
